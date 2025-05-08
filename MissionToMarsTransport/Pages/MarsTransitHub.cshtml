@@ -1,0 +1,88 @@
+﻿@page
+@model MarsTransitHubModel
+@{
+    ViewData["Title"] = "Mars Transit Hub";
+}
+
+<!-- include model‑viewer -->
+<script type="module" src="https://unpkg.com/@@google/model-viewer/dist/model-viewer.min.js"></script>
+
+<div class="hub-container">
+
+  <h1 class="hub-title">🚀 Mars Transit Hub</h1>
+  <p class="hub-subtitle">Real‑time command center for Martian transport operations</p>
+
+  <!-- 3D Pod Viewer -->
+  <div class="viewer-section">
+        <model-viewer src="/models/hyperloop-draco.glb"
+      alt="3D Hyperloop Pod"
+      auto-rotate
+      camera-controls
+      background-color="#000000"
+      shadow-intensity="1"
+      style="width:100%; height:400px;"
+      class="neon-shadow">
+    </model-viewer>
+  </div>
+
+  <!-- Dashboard Cards -->
+  <div class="dashboard-grid">
+
+    <!-- Active Alerts -->
+    <section class="card alerts-card">
+      <h2>🚨 Active Alerts</h2>
+      <ul class="alerts-list">
+        <li><span class="dot pulse"></span>Rover #17 battery critical (12%)</li>
+        <li><span class="dot pulse"></span> Dust storm ETA 25 min (Line 2)</li>
+      </ul>
+    </section>
+
+    <!-- System Health -->
+    <section class="card health-card">
+      <h2>🛡️ System Health</h2>
+      <div class="gauges">
+        <div class="gauge">
+          <label>Energy</label>
+          <div class="bar" style="--pct:84%"></div>
+          <span class="gauge-value">84%</span>
+        </div>
+        <div class="gauge">
+          <label>O₂ Levels</label>
+          <div class="bar" style="--pct:98%"></div>
+          <span class="gauge-value">98%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="card logs-card">
+      <div class="logs-header">
+        <h2>📜 Recent Activity</h2>
+        <button class="refresh-btn" title="Refresh Logs">⟳</button>
+      </div>
+      <div class="logs-list">
+        <div><time>12:03:05</time> Shuttle ECHO‑7 docked @@ Base Alpha</div>
+        <div><time>12:06:47</time> MagPod #1 launched → Hydroponic Dome</div>
+        <div><time>12:09:18</time> Solar Grid stabilized @@ 98%</div>
+        <div><time>12:10:02</time> Autonomous reroute engaged</div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+@section Scripts {
+  <script>
+    // Pulse-dot blinking
+    setInterval(() =>
+      document.querySelectorAll('.pulse')
+              .forEach(el => el.classList.toggle('off')),
+      700
+    );
+
+    // Refresh logs placeholder
+    document.querySelector('.refresh-btn').addEventListener('click', () => {
+      alert('Logs refreshed!');
+    });
+  </script>
+}

@@ -1,0 +1,89 @@
+﻿@page
+@model LogisticsModel
+@{
+    ViewData["Title"] = "Logistics";
+}
+
+<h1 class="title">📦 Mars Logistics Control Center</h1>
+
+<section class="overview">
+    <p>Mars colonization requires a reliable supply chain to transport food, tools, and habitat parts from Earth to Mars. Our logistics system is built for efficiency, safety, and automation.</p>
+</section>
+
+<section class="tracker">
+    <h2>🚀 Cargo Tracker</h2>
+    <div class="tracker-container">
+        <div class="earth">🌍 Earth</div>
+        <div class="cargo" id="cargoBox">📦</div>
+        <div class="mars">🔴 Mars</div>
+    </div>
+</section>
+
+<section class="timeline">
+    <h2>🛠️ Logistics Flow</h2>
+    <ol>
+        <li>Earth Assembly & Packaging</li>
+        <li>Loading to Interplanetary Shuttle</li>
+        <li>Autonomous Navigation to Mars Orbit</li>
+        <li>Descent to Mars Surface via Drop Pods</li>
+        <li>Rover-based Distribution to Colonies</li>
+    </ol>
+</section>
+
+<section class="stats">
+    <h2>📊 Resource Inventory</h2>
+    <div class="bar-label">Oxygen <div class="bar" style="width: 90%;">90%</div></div>
+    <div class="bar-label">Water <div class="bar" style="width: 75%;">75%</div></div>
+    <div class="bar-label">Food <div class="bar" style="width: 60%;">60%</div></div>
+    <div class="bar-label">Toolkits <div class="bar" style="width: 40%;">40%</div></div>
+</section>
+
+<section class="satellite">
+    <h2>🛰️ Satellite Ping System</h2>
+    <div class="radar">
+        <div class="circle"></div>
+        <div class="ping" id="ping"></div>
+        <div class="sat satellite1">🛰️</div>
+        <div class="sat satellite2">🛰️</div>
+        <div class="sat satellite3">🛰️</div>
+    </div>
+</section>
+
+<section class="request-form">
+    <h2>👩‍🚀 Request a Supply Drop</h2>
+    <form>
+        <label>Colonist Name:</label><br />
+        <input type="text" placeholder="e.g. Commander Elnur" required /><br /><br />
+
+        <label>Requested Items:</label><br />
+        <textarea placeholder="Oxygen tanks, food rations..." rows="4" required></textarea><br /><br />
+
+        <label>Urgency Level:</label><br />
+        <select>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+            <option>Emergency</option>
+        </select><br /><br />
+
+        <button type="submit">Send Request</button>
+    </form>
+</section>
+
+@section Scripts {
+    <script>
+        // Move cargo animation
+        const cargo = document.getElementById('cargoBox');
+        let pos = 0;
+        setInterval(() => {
+            pos = (pos + 1) % 101;
+            cargo.style.left = pos + "%";
+        }, 80);
+
+        // Blinking radar ping
+        const ping = document.getElementById('ping');
+        setInterval(() => {
+            ping.classList.toggle('active');
+        }, 1000);
+    </script>
+}

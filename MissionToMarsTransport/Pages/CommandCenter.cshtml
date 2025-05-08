@@ -1,0 +1,52 @@
+﻿@page
+@model CommandCenterModel
+@{
+    ViewData["Title"] = "Mission Command AI";
+}
+
+<h1 class="title">🧠 Mission Command AI Interface</h1>
+
+<section class="ai-console">
+    <div id="chatLog" class="chat-log"></div>
+
+    <div class="input-group">
+        <input type="text" id="userInput" placeholder="Ask Mission AI anything..." />
+        <button onclick="sendToAI()">Send</button>
+    </div>
+</section>
+
+<section class="mars-weather">
+    <h2>☁️ Mars Atmospheric Report</h2>
+    <div class="weather-box">
+        <p><strong>Temperature:</strong> -63°C</p>
+        <p><strong>Winds:</strong> 45 km/h, dust storm approaching</p>
+        <p><strong>Radiation Index:</strong> ⚠️ High – Shelter Recommended</p>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        const responses = [
+            "🧠 AI: Life support systems at 98% efficiency.",
+            "🧠 AI: Incoming solar flare in T-minus 12 hours. Rerouting shield power.",
+            "🧠 AI: Oxygen levels are stable. Recommend harvesting algae pods soon.",
+            "🧠 AI: Cargo drop successful. Pods landed at Sector 5B.",
+            "🧠 AI: Warning: Dust storm reaching critical density. Deploying anchor protocols."
+        ];
+
+        function sendToAI() {
+            const input = document.getElementById("userInput").value;
+            const chat = document.getElementById("chatLog");
+            if (input.trim() === "") return;
+
+            chat.innerHTML += `<div class='user-msg'>👨‍🚀 ${input}</div>`;
+            const response = responses[Math.floor(Math.random() * responses.length)];
+            setTimeout(() => {
+                chat.innerHTML += `<div class='ai-msg'>${response}</div>`;
+                chat.scrollTop = chat.scrollHeight;
+            }, 800);
+
+            document.getElementById("userInput").value = "";
+        }
+    </script>
+}

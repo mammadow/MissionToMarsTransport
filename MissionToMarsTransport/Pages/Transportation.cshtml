@@ -1,0 +1,56 @@
+﻿@page
+@model TransportationModel
+@{
+    ViewData["Title"] = "Mars Transportation";
+}
+
+<h1 class="title">🚀 Mars Surface Transportation Network</h1>
+
+<div class="transport-map-container">
+    <div class="map-wrapper">
+        <img src="/images/mars-map.jpg" alt="Mars Surface" class="mars-image" />
+
+        <!-- Nodes: no longer contain tooltips directly -->
+        <div class="node" style="top:20%; left:30%;" data-info="<strong>Base Alpha</strong><br>Main Colony Hub<br>Population: 400<br>Deliveries/day: 6"></div>
+        <div class="node" style="top:40%; left:60%;" data-info="<strong>Mining Site Zeta</strong><br>Raw Material Center<br>Ore Output: 12 t/day"></div>
+        <div class="node" style="top:70%; left:35%;" data-info="<strong>Hydroponic Dome</strong><br>Food Production<br>Yield: 95%"></div>
+        <div class="node" style="top:55%; left:80%;" data-info="<strong>Landing Pad ECHO</strong><br>Freight Station<br>Docked Pods: 2"></div>
+
+        <!-- Animated pods remain unchanged -->
+        <div class="pod" style="--from-top:20%;--from-left:30%;--to-top:40%;--to-left:60%;animation-delay:0s"></div>
+        <div class="pod" style="--from-top:40%;--from-left:60%;--to-top:70%;--to-left:35%;animation-delay:2s"></div>
+        <div class="pod" style="--from-top:40%;--from-left:60%;--to-top:55%;--to-left:80%;animation-delay:4s"></div>
+
+        <!-- shared tooltip -->
+        <div id="tooltip" class="tooltip"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const wrapper = document.querySelector('.map-wrapper');
+        const tooltip = document.getElementById('tooltip');
+
+        document.querySelectorAll('.node').forEach(node => {
+          node.addEventListener('mouseenter', () => {
+            tooltip.innerHTML = node.dataset.info;
+            tooltip.style.display = 'block';
+          });
+          node.addEventListener('mouseleave', () => {
+            tooltip.style.display = 'none';
+          });
+          node.addEventListener('mousemove', e => {
+            const rect = wrapper.getBoundingClientRect();
+            const tipRect = tooltip.getBoundingClientRect();
+            // calculate position relative to wrapper
+            let x = e.clientX - rect.left + 10;
+            let y = e.clientY - rect.top - tipRect.height - 10;
+            // clamp so it stays inside
+            x = Math.max(0, Math.min(x, rect.width - tipRect.width));
+            y = Math.max(0, Math.min(y, rect.height - tipRect.height));
+            tooltip.style.left = x + 'px';
+            tooltip.style.top  = y + 'px';
+          });
+        });
+    </script>
+}

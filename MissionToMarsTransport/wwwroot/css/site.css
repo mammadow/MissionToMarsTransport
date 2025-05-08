@@ -1,0 +1,1501 @@
+﻿/* Reset + Base Styling */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(ellipse at bottom, #0d0d0d 0%, #1c1c1c 100%);
+    color: #f0f0f0;
+    background: url('/images/mars-background.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+header {
+    background-color: rgba(255, 69, 0, 0.2);
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 1px solid #ff4500;
+    backdrop-filter: blur(10px);
+}
+
+nav a {
+    margin: 0 1rem;
+    text-decoration: none;
+    color: #ffa07a;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+    nav a:hover {
+        color: #ff6347;
+    }
+
+main.content {
+    padding: 2rem;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* Titles */
+.title {
+    font-size: 2.5rem;
+    color: #ff4500;
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px #ff4500;
+}
+
+/* Transport Map */
+.transport-map {
+    position: relative;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(255, 69, 0, 0.3);
+}
+
+.mars-image {
+    width: 100%;
+    filter: brightness(90%) contrast(110%);
+}
+
+/* Glowing Node Markers */
+.node {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #ffa500;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ffa500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .node:hover {
+        background-color: #ff4500;
+        transform: scale(1.3);
+        box-shadow: 0 0 12px #ff6347;
+    }
+
+/* Description Text */
+.description {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-top: 2rem;
+    color: #ddd;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: #aaa;
+    border-top: 1px solid #444;
+    margin-top: 4rem;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    nav a {
+        display: block;
+        margin: 0.5rem 0;
+    }
+}
+
+
+/* Hero Section */
+.hero {
+    background: url('/images/mars-sunset.jpg') center center no-repeat;
+    background-size: cover;
+    height: 400px;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+    .hero .overlay {
+        background: rgba(0, 0, 0, 0.6);
+        height: 100%;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        text-shadow: 0 0 15px #ff4500;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        max-width: 700px;
+    }
+
+/* Countdown Section */
+.countdown-section {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+#countdown {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ff6347;
+    text-shadow: 0 0 10px #ff6347;
+}
+
+.launched {
+    color: #00ff99;
+    text-shadow: 0 0 8px #00ff99;
+}
+
+/* Features Section */
+.features {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 69, 0, 0.2);
+    backdrop-filter: blur(8px);
+    width: 280px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 20px rgba(255, 99, 71, 0.5);
+    }
+
+    .card h3 {
+        color: #ffa07a;
+    }
+
+    .card p {
+        color: #ddd;
+    }
+
+
+
+    .overview {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #ccc;
+}
+
+/* Cargo Tracker */
+.tracker-container {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 2rem;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.earth, .mars {
+    font-size: 1.5rem;
+}
+
+.cargo {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: left 0.3s;
+    font-size: 1.5rem;
+}
+
+/* Timeline */
+.timeline ol {
+    padding-left: 2rem;
+    list-style-type: decimal-leading-zero;
+    color: #ffa07a;
+}
+
+/* Stats Bars */
+.stats {
+    margin: 2rem 0;
+}
+
+.bar-label {
+    margin-bottom: 1rem;
+    color: #ddd;
+}
+
+.bar {
+    background: linear-gradient(to right, #ff6347, #ffa500);
+    height: 20px;
+    color: #000;
+    font-weight: bold;
+    text-align: right;
+    padding-right: 8px;
+    border-radius: 8px;
+}
+
+/* FAQ */
+.faq details {
+    margin-bottom: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.faq summary {
+    font-weight: bold;
+    cursor: pointer;
+    color: #ffa07a;
+}
+
+/* Radar Ping System */
+.satellite {
+    margin: 2rem auto;
+    text-align: center;
+}
+
+.radar {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: radial-gradient(circle, #333 0%, #111 100%);
+    border: 3px solid #ffa500;
+    overflow: hidden;
+}
+
+.circle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px dashed #ffa07a;
+    animation: spin 20s linear infinite;
+}
+
+.ping {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 115px;
+    top: 10px;
+    background-color: #00ff99;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+    .ping.active {
+        opacity: 1;
+    }
+
+.sat {
+    position: absolute;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+.satellite1 {
+    top: 20px;
+    left: 180px;
+}
+
+.satellite2 {
+    bottom: 30px;
+    left: 40px;
+}
+
+.satellite3 {
+    top: 90px;
+    right: 20px;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Request Form */
+.request-form {
+    background: rgba(255,255,255,0.04);
+    padding: 2rem;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: 3rem auto;
+    color: #ddd;
+}
+
+    .request-form input, .request-form textarea, .request-form select {
+        width: 100%;
+        padding: 0.6rem;
+        margin: 0.4rem 0;
+        background: #222;
+        color: #fff;
+        border: 1px solid #555;
+        border-radius: 6px;
+    }
+
+    .request-form button {
+        background: #ff6347;
+        color: #fff;
+        padding: 0.7rem 1.2rem;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+        .request-form button:hover {
+            background: #ff4500;
+        }
+
+
+.ai-console {
+    background: #111;
+    padding: 1.5rem;
+    border-radius: 8px;
+    max-width: 700px;
+    margin: 2rem auto;
+    border: 2px solid #33ffcc;
+    font-family: monospace;
+}
+
+.chat-log {
+    height: 300px;
+    overflow-y: auto;
+    background: #000;
+    padding: 1rem;
+    color: #00ffcc;
+    border: 1px solid #0ff;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.user-msg {
+    color: #ffcc00;
+    margin: 0.5rem 0;
+}
+
+.ai-msg {
+    color: #00ffcc;
+    margin: 0.5rem 0;
+}
+
+.input-group {
+    display: flex;
+    gap: 1rem;
+}
+
+    .input-group input {
+        flex: 1;
+        padding: 0.5rem;
+        background: #000;
+        color: #0ff;
+        border: 1px solid #33ffcc;
+    }
+
+    .input-group button {
+        background: #00ffcc;
+        border: none;
+        padding: 0.5rem 1rem;
+        color: #000;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+
+.mars-weather {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.weather-box {
+    background: rgba(255,255,255,0.05);
+    padding: 1.5rem;
+    max-width: 500px;
+    margin: 0 auto;
+    border: 1px solid #ff6347;
+    border-radius: 10px;
+    color: #eee;
+}
+
+
+
+.transport-timeline ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 1rem auto;
+    max-width: 600px;
+}
+
+.transport-timeline li {
+    background: #1a1a1a;
+    border-left: 5px solid #00ffcc;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    color: #ccc;
+}
+
+.year {
+    font-weight: bold;
+    color: #00ffcc;
+}
+
+.vehicle-cards {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+}
+
+.card {
+    background: linear-gradient(145deg, #111, #222);
+    padding: 1.5rem;
+    border: 1px solid #00ffcc66;
+    border-radius: 10px;
+    width: 280px;
+    color: #eee;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 8px #00ffcc33;
+}
+
+    .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px #00ffcc99;
+    }
+
+.launch-animation .rocket {
+    width: 50px;
+    height: 100px;
+    background: url('/images/rocket-icon.png') no-repeat center;
+    background-size: contain;
+    margin: 2rem auto;
+    animation: launch 3s infinite ease-in-out;
+}
+
+@keyframes launch {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-20px);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.logbook pre {
+    background: #111;
+    color: #0ff;
+    padding: 1rem;
+    border: 1px solid #0ff;
+    border-radius: 8px;
+    max-width: 600px;
+    margin: 0 auto;
+    font-family: 'Courier New', monospace;
+}
+
+
+
+
+.module {
+    background: rgba(20, 20, 30, 0.9);
+    padding: 1rem 1.5rem;
+    border: 1px solid #0ff4;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #0ff2;
+}
+
+.blinker {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+.red {
+    background-color: red;
+}
+
+.yellow {
+    background-color: yellow;
+}
+
+.blinker.off {
+    opacity: 0.3;
+}
+
+.log-panel pre {
+    background: #111;
+    color: #0ff;
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+}
+
+.pod-3d {
+    perspective: 800px;
+    margin: 1rem 0;
+    text-align: center;
+}
+
+    .pod-3d img {
+        width: 80%;
+        transform: rotateY(-10deg) rotateX(5deg);
+        transition: transform 0.5s ease;
+        filter: drop-shadow(0 0 10px #0ff9);
+    }
+
+        .pod-3d img:hover {
+            transform: rotateY(10deg) rotateX(-5deg) scale(1.05);
+        }
+
+
+
+
+.transport-map-container
+{
+    max-width: 1000px;
+    margin: auto;
+    position: relative;
+    padding: 20px;
+}
+
+.map-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 2px solid #0ff6;
+    box-shadow: 0 0 30px #0ff3;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mars-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.node {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #0ff;
+    border: 2px solid #0ff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 3;
+}
+
+    .node:hover {
+        transform: translate(-50%, -50%) scale(1.3);
+        box-shadow: 0 0 12px #0ff;
+    }
+
+/* pods animation */
+.pod {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: orange;
+    border-radius: 50%;
+    z-index: 2;
+    animation: podMove 6s infinite alternate ease-in-out;
+}
+
+@keyframes podMove {
+    from {
+        top: var(--from-top);
+        left: var(--from-left);
+    }
+
+    to {
+        top: var(--to-top);
+        left: var(--to-left);
+    }
+}
+
+/* Modal styling */
+.node-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+    background-color: #111;
+    margin: 100px auto;
+    padding: 20px;
+    border: 2px solid #0ff;
+    width: 300px;
+    color: #0ff;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+
+.node {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #0ff;
+    border-radius: 50%;
+    border: 2px solid #0ff;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    cursor: pointer;
+}
+
+.node:hover .tooltip {
+    opacity: 1;
+    transform: translateY(-120%) scale(1);
+    pointer-events: auto;
+}
+
+.tooltip {
+    position: absolute;
+    display: none;
+    max-width: 200px;
+    padding: 6px 10px;
+    background: rgba(0,0,0,0.85);
+    color: #0ff;
+    border: 1px solid #0ff;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1.3;
+    pointer-events: none;
+    white-space: normal;
+    box-shadow: 0 0 8px #0ff4;
+    z-index: 1000;
+}
+
+
+
+    /* Optional: add a dark overlay to make text pop */
+
+
+
+
+.title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+}
+
+
+/* Glassmorphism Card */
+.card {
+    background: rgba(10, 10, 20, 0.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+    padding: 1rem 1.2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Alerts */
+.alert-panel ul {
+    list-style: none;
+    padding: 0.5rem 0;
+}
+
+.blinker {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 6px currentColor;
+    transition: opacity 0.3s ease;
+}
+
+.red {
+    color: #f33;
+}
+
+.yellow {
+    color: #ff0;
+}
+
+.blinker.off {
+    opacity: 0.2;
+}
+
+/* Logs */
+.log-panel {
+    max-height: 250px;
+}
+
+    .log-panel pre {
+        background: #000;
+        color: #0ff;
+        padding: 0.8rem;
+        border-radius: 6px;
+        overflow-y: auto;
+        height: 200px;
+        font-family: 'Courier New', monospace;
+        animation: flicker 2s infinite;
+    }
+
+@keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+    }
+
+    20%, 24%, 55% {
+        opacity: 0.4;
+    }
+}
+
+/* Hyperloop 3D Pod */
+.hyperloop-showcase .pod-3d {
+    perspective: 800px;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.hyperloop-showcase img {
+    width: 80%;
+    transform: rotateY(-10deg) rotateX(5deg);
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 0 12px #0ff9);
+}
+
+    .hyperloop-showcase img:hover {
+        filter: drop-shadow(0 0 20px #0ff);
+    }
+
+/* Energy Panel */
+.energy-panel .progress-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.energy-panel progress {
+    width: 100%;
+    height: 18px;
+    appearance: none;
+    border-radius: 9px;
+    overflow: hidden;
+    background: #222;
+}
+
+    .energy-panel progress::-webkit-progress-bar {
+        background: #222;
+    }
+
+    .energy-panel progress::-webkit-progress-value {
+        transition: width 0.2s ease;
+        background: linear-gradient(90deg, #0ff, #09c);
+    }
+
+.energy-panel #energyPct {
+    font-family: monospace;
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+    .title {
+        font-size: 2rem;
+    }
+}
+
+
+
+
+
+/* ======== 3D Model Viewer Panel ======== */
+.model-viewer-panel model-viewer {
+    display: block;
+    margin: 1rem auto;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+/* adjust card title spacing if needed */
+.model-viewer-panel h2 {
+    margin-bottom: 0.5rem;
+}
+
+/* ======== overall dashboard tweaks ======== */
+.dashboard {
+    z-index: 1; /* ensure above any overlay */
+}
+
+.transit-hub::before {
+    /* keep the dark overlay under the dashboard */
+    z-index: 0;
+}
+
+/* ======== ensure model-viewer has its own stacking ======== */
+.model-viewer-panel {
+    position: relative;
+    overflow: hidden;
+}
+
+/* adjust pod-3d to sit above starfield overlay */
+.pod-3d {
+    perspective: 800px;
+    text-align: center;
+}
+
+
+
+
+/* ======= Page & Background ======= */
+.transit-hub {
+    background: linear-gradient(135deg, #220000, #330a0a);
+    color: #eee;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.hub-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+    .hub-header h1 {
+        font-size: 2.8rem;
+        margin: 0;
+    }
+
+    .hub-header p {
+        color: #ccc;
+    }
+
+/* ======= Dashboard Grid ======= */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ======= Glass‑morphic Cards ======= */
+.card {
+    background: rgba(20, 20, 30, 0.7);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.2rem;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+    .card h2 {
+        margin-top: 0;
+        color: #ff8c00;
+        text-shadow: 0 0 6px #ff8c00;
+    }
+
+/* ======= Alerts Panel ======= */
+.alerts-panel ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+}
+
+.blinker {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 6px currentColor;
+    transition: opacity 0.3s ease;
+}
+
+.red {
+    color: #f33;
+}
+
+.yellow {
+    color: #ff0;
+}
+
+.blinker.off {
+    opacity: 0.2;
+}
+
+/* ======= System Logs ======= */
+.logs-panel .logs-container {
+    background: #000;
+    padding: 0.8rem;
+    border-radius: 6px;
+    height: 200px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+    color: #0ff;
+    box-shadow: inset 0 0 6px #0ff2;
+    animation: flicker 2s infinite;
+}
+
+@keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+    }
+
+    20%, 24%, 55% {
+        opacity: 0.4;
+    }
+}
+
+/* ======= 3D Model Viewer ======= */
+.model-panel model-viewer {
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(0,255,255,0.2);
+    background: rgba(0,0,0,0.1);
+}
+
+/* ======= Energy Gauge ======= */
+.energy-panel {
+    text-align: center;
+}
+
+    .energy-panel .gauge {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        margin: 0.5rem auto;
+    }
+
+    .energy-panel #energyPct {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 1.5rem;
+        color: #0ff;
+    }
+
+    .energy-panel .arc {
+        --pct: 87;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: conic-gradient( #0ff calc(var(--pct) * 1%), rgba(255,255,255,0.1) 0 );
+        transform: rotate(-90deg);
+    }
+
+/* ======= Responsive ======= */
+@media (max-width: 600px) {
+    .hub-header h1 {
+        font-size: 2.2rem;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- Mars Transit Hub Redesign --- */
+.transit-hub-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    font-family: 'Segoe UI', sans-serif;
+    color: #ececec;
+    background: #1b1b1d;
+}
+
+.hub-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+    .hub-header h1 {
+        margin: 0;
+        font-size: 2.5rem;
+        color: #ff4500;
+    }
+
+    .hub-header p {
+        margin: 0.5rem 0 0;
+        color: #aaa;
+    }
+
+/* Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-areas:
+        "alerts model health"
+        "alerts logs  health";
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-auto-rows: auto;
+    gap: 1rem;
+}
+
+/* Card Base */
+.card {
+    background: rgba(30, 30, 35, 0.85);
+    border-radius: 10px;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+    .card h2 {
+        margin: 0 0 0.8rem;
+        font-size: 1.2rem;
+        color: #ff8c00;
+    }
+
+/* Area Assignments */
+.alerts {
+    grid-area: alerts;
+}
+
+.model {
+    grid-area: model;
+}
+
+.health {
+    grid-area: health;
+}
+
+.logs {
+    grid-area: logs;
+}
+
+/* Alerts Panel */
+.alerts ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.alerts li {
+    display: flex;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.pulse-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 0.8rem;
+    animation: pulse 1.5s infinite;
+}
+
+.critical .pulse-dot {
+    background: #ff4655;
+}
+
+.warning .pulse-dot {
+    background: #ffd95a;
+}
+
+.pulse-dot.off {
+    opacity: 0.2;
+}
+
+@keyframes pulse {
+    0%,100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+}
+
+/* Model Viewer Panel */
+.model model-viewer {
+    flex: 1;
+    border-radius: 8px;
+    box-shadow: 0 0 20px #ff4500;
+    background: rgba(0,0,0,0.1);
+}
+
+/* System Health Gauges */
+.health .gauges {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+}
+
+.gauge {
+    display: flex;
+    align-items: center;
+}
+
+    .gauge label {
+        flex: 1;
+    }
+
+.gauge-bar {
+    --progress: 0%;
+    position: relative;
+    flex: 2;
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0 0.8rem;
+}
+
+    .gauge-bar::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: var(--progress);
+        height: 100%;
+        background: #ff4500;
+        transition: width 0.3s ease;
+    }
+
+.gauge-value {
+    width: 2.5rem;
+    text-align: right;
+}
+
+/* Logs Panel */
+.logs {
+    display: flex;
+    flex-direction: column;
+}
+
+.logs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.refresh-btn {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.log-entries {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.log-entry {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.9rem;
+}
+
+.log-time {
+    color: #777;
+    width: 70px;
+    flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-areas:
+            "model"
+            "alerts"
+            "health"
+            "logs";
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* === Hub Container & Background === */
+.hub-container {
+    max-width: 1200px;
+    margin: 1rem auto;
+    padding: 0 1rem 2rem;
+    color: #ececec;
+    background: linear-gradient(135deg, #2f0a0a, #000);
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(255,69,0,0.5);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.hub-title {
+    text-align: center;
+    font-size: 2.8rem;
+    margin: 1rem 0 0.2rem;
+    color: #ff4500;
+    text-shadow: 0 0 10px #ff4500;
+}
+
+.hub-subtitle {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #ccc;
+}
+
+/* === 3D Viewer Section === */
+.viewer-section {
+    position: relative;
+    border: 2px solid #ff4500;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 30px #ff4500;
+    margin-bottom: 2rem;
+}
+
+.neon-shadow {
+    width: 100%;
+    height: 100%;
+}
+
+/* === Dashboard Grid === */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap: 1rem;
+}
+
+/* === Card Base Styles === */
+.card {
+    background: rgba(30, 30, 35, 0.85);
+    border-radius: 8px;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+    .card h2 {
+        margin-top: 0;
+        font-size: 1.2rem;
+        color: #ff8c00;
+        text-shadow: 0 0 6px #ff8c00;
+    }
+
+/* === Alerts Card === */
+.alerts-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+}
+
+    .alerts-list li {
+        display: flex;
+        align-items: center;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 0.8rem;
+}
+
+.pulse {
+    animation: pulse 1.5s infinite;
+}
+
+    .pulse.off {
+        opacity: 0.3;
+    }
+
+.critical .dot {
+    background: #ff4655;
+}
+
+.warning .dot {
+    background: #ffd95a;
+}
+
+@keyframes pulse {
+    0%,100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(0.8);
+        opacity: 0.3;
+    }
+}
+
+/* === Health Card === */
+.gauges {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.gauge {
+    display: flex;
+    align-items: center;
+}
+
+    .gauge label {
+        flex: 1;
+        color: #ccc;
+    }
+
+.bar {
+    --pct: 0%;
+    flex: 2;
+    height: 8px;
+    margin: 0 0.6rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    position: relative;
+}
+
+    .bar::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: var(--pct);
+        height: 100%;
+        background: #ff4500;
+        transition: width 0.3s ease;
+    }
+
+.gauge-value {
+    width: 2rem;
+    text-align: right;
+    font-weight: bold;
+}
+
+/* === Logs Card === */
+.logs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.refresh-btn {
+    background: transparent;
+    border: none;
+    color: #ccc;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+    .refresh-btn:hover {
+        color: #ff4500;
+    }
+
+.logs-list {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    color: #ddd;
+}
+
+    .logs-list time {
+        color: #777;
+        width: 70px;
+        display: inline-block;
+    }
+
+/* === Responsive === */
+@media (max-width: 600px) {
+    .hub-title {
+        font-size: 2rem;
+    }
+
+    .viewer-section {
+        margin-bottom: 1rem;
+    }
+}

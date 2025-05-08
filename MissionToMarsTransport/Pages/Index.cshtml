@@ -1,0 +1,56 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero">
+    <div class="overlay">
+        <h1>🚀 Mission to Mars</h1>
+        <p>Welcome to the future of interplanetary engineering. Join us as we design the next great leap for humankind.</p>
+    </div>
+</div>
+
+<section class="countdown-section">
+    <h2>Mars Launch Countdown</h2>
+    <div id="countdown"></div>
+</section>
+
+<section class="features">
+    <div class="card" onclick="location.href='/Transportation'">
+        <h3>🚇 Surface Transport</h3>
+        <p>Explore our autonomous maglev pods and Mars highway system.</p>
+    </div>
+    <div class="card" onclick="location.href='/Logistics'">
+        <h3>📦 Interplanetary Logistics</h3>
+        <p>Discover how we deliver cargo and colonists to the Red Planet.</p>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Simple Countdown to a fixed date
+        const countdown = document.getElementById('countdown');
+        const targetDate = new Date('2025-12-01T00:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                countdown.innerHTML = "<span class='launched'>🚀 Launched!</span>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdown.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+}
