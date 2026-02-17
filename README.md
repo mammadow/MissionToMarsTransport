@@ -120,8 +120,8 @@ MissionToMarsTransport/
 ## 3D Models
 
 The application includes 3D models of Mars transport vehicles in both GLB and GLTF formats:
-- `hyperloop-draco.glb` - Compressed binary format (6.4 MB)
-- `hyperloop-draco.gltf` - Text-based format (8.7 MB)
+- `hyperloop-draco.glb` - Compressed binary format
+- `hyperloop-draco.gltf` - Text-based format
 
 These models are served with proper MIME types configured in `Program.cs`:
 - `.glb` → `model/gltf-binary`
